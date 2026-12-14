@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="cl.edu.hotelmanager.ui.MainController" styleClass="root-shell">
+  <top>
+    <VBox spacing="16" styleClass="header" BorderPane.alignment="CENTER">
+      <padding><Insets top="24" right="28" bottom="22" left="28"/></padding>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+          <Label text="HOTELMANAGER" styleClass="eyebrow"/>
+          <Label text="Inscripciones de estadías" styleClass="page-title"/>
+          <Label text="Gestión de huéspedes, habitaciones y reservas" styleClass="subtitle"/>
+        </VBox>
+        <Button text="+ Nueva inscripción" onAction="#nueva" styleClass="primary-button"/>
+      </HBox>
+    </VBox>
+  </top>
+  <center>
+    <VBox spacing="14" BorderPane.alignment="CENTER">
+      <padding><Insets top="22" right="28" bottom="12" left="28"/></padding>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+        <TextField fx:id="filtro" promptText="Buscar por huésped, documento, habitación o piso..." prefWidth="465" HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizar" onAction="#cargar"/>
+        <Button fx:id="editarBtn" text="Editar" onAction="#editar"/>
+        <Button fx:id="eliminarBtn" text="Eliminar" onAction="#eliminar" styleClass="danger-button"/>
+      </HBox>
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS" prefHeight="440">
+        <columns>
+          <TableColumn fx:id="colId" text="ID" prefWidth="48"/>
+          <TableColumn fx:id="colHuesped" text="Huésped" prefWidth="165"/>
+          <TableColumn fx:id="colDocumento" text="Documento" prefWidth="100"/>
+          <TableColumn fx:id="colHabitacion" text="Habitación / tipo" prefWidth="170"/>
+          <TableColumn fx:id="colPiso" text="Piso" prefWidth="52"/>
+          <TableColumn fx:id="colEntrada" text="Entrada" prefWidth="92"/>
+          <TableColumn fx:id="colSalida" text="Salida" prefWidth="92"/>
+          <TableColumn fx:id="colNoches" text="Noches" prefWidth="60"/>
+          <TableColumn fx:id="colTotal" text="Total" prefWidth="115"/>
+        </columns>
+      </TableView>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label fx:id="contador" text="0 inscripciones visibles" styleClass="subtitle" HBox.hgrow="ALWAYS"/>
+        <Label text="JavaFX · Maven · MySQL · MVC / Repository / DAO" styleClass="footnote"/>
+      </HBox>
+    </VBox>
+  </center>
+  <bottom>
+    <HBox styleClass="status-bar">
+      <padding><Insets top="12" right="28" bottom="14" left="28"/></padding>
+      <Label fx:id="estado" text="Inicializando..." styleClass="status-label"/>
+    </HBox>
+  </bottom>
+</BorderPane>
